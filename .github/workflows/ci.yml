@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  frontend:
+    name: Frontend (lint and build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integration/Frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: integration/Frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  backend:
+    name: Backend (start and seed against MongoDB)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Express
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    env:
+      DB_URL: mongodb://127.0.0.1:27017/karpfc_ci
+      JWT_SECRET: ci-only-test-secret
+      ADMIN_EMAIL: admin@karpfc.local
+      ADMIN_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Express/package-lock.json
+      - run: npm ci
+      - name: Seed the database
+        run: npm run seed
+      - name: Start the API and check it responds
+        run: |
+          node index.js &
+          sleep 5
+          curl --fail http://localhost:8000/
+          curl --fail http://localhost:8000/match
+          curl --fail http://localhost:8000/news
