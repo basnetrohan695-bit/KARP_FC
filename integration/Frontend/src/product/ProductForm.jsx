@@ -25,7 +25,7 @@ const ProductForm = ({ initial = emptyProduct, onSave, submitLabel }) => {
   return (
     <form onSubmit={handleSubmit} className="form">
       <div className="field">
-        <label htmlFor="name">Product name</label>
+        <label htmlFor="name">Merchandise name</label>
         <input id="name" name="name" value={form.name} onChange={handleChange} required />
       </div>
       <div className="field-row">
@@ -40,11 +40,11 @@ const ProductForm = ({ initial = emptyProduct, onSave, submitLabel }) => {
       </div>
       <div className="field">
         <label htmlFor="category">Category</label>
-        <input id="category" name="category" value={form.category} onChange={handleChange} placeholder="General" />
+        <input id="category" name="category" value={form.category} onChange={handleChange} placeholder="Jerseys, Training, Accessories" />
       </div>
       <div className="field">
-        <label htmlFor="image">Image link</label>
-        <input id="image" name="image" type="url" value={form.image} onChange={handleChange} placeholder="https://" />
+        <label htmlFor="image">Image path</label>
+        <input id="image" name="image" value={form.image} onChange={handleChange} placeholder="/images/merch/home-jersey.jpg" />
       </div>
       <div className="field">
         <label htmlFor="description">Description</label>

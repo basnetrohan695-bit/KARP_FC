@@ -5,6 +5,7 @@ import api, { errMsg } from "../api"
 import { useAuth } from "../context/AuthContext"
 import { useCart } from "../context/CartContext"
 import { money } from "../config"
+import Img from "../components/Img"
 
 const ReadSingleProduct = () => {
   const { id } = useParams()
@@ -34,10 +35,10 @@ const ReadSingleProduct = () => {
 
   return (
     <div className="container page">
-      <p><Link to="/product">Back to shop</Link></p>
+      <p><Link to="/product">Back to the club shop</Link></p>
       <div className="detail">
         <div className="detail-image">
-          {product.image ? <img src={product.image} alt={product.name} /> : <span>{product.name.charAt(0)}</span>}
+          <Img src={product.image} alt={product.name} />
         </div>
         <div>
           <div className="small muted">{product.category}</div>

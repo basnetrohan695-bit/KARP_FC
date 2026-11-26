@@ -9,6 +9,10 @@ import authRoute from "./src/routes/authRoute.js";
 import productRoute from "./src/routes/productRoute.js";
 import userRoute from "./src/routes/userRoute.js";
 import orderRoute from "./src/routes/orderRoute.js";
+import crudRoute from "./src/routes/crudRoute.js";
+import Player from "./src/schema/playerSchema.js";
+import Match from "./src/schema/matchSchema.js";
+import News from "./src/schema/newsSchema.js";
 
 let app = express()
 
@@ -22,6 +26,11 @@ app.use("/auth", authRoute)
 app.use("/product", productRoute)
 app.use("/user", userRoute)
 app.use("/order", orderRoute)
+
+// club content. all three use the same crud routes
+app.use("/player", crudRoute(Player, { sortField: "shirtNumber", order: 1, filters: ["position"] }))
+app.use("/match", crudRoute(Match, { sortField: "date", order: 1, filters: ["status"] }))
+app.use("/news", crudRoute(News, { sortField: "publishedAt", order: -1, filters: ["category"] }))
 
 // unknown url
 app.use((req, res) => {

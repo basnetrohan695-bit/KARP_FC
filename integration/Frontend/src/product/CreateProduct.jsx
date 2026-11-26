@@ -18,8 +18,8 @@ const CreateProduct = () => {
 
   return (
     <div className="container page narrow">
-      <h1>Add product</h1>
-      <ProductForm onSave={handleSave} submitLabel="Create product" />
+      <h1>Add merchandise</h1>
+      <ProductForm onSave={handleSave} submitLabel="Create" />
     </div>
   )
 }

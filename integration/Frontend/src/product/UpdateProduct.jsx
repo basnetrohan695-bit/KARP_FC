@@ -32,7 +32,7 @@ const UpdateProduct = () => {
 
   return (
     <div className="container page narrow">
-      <h1>Edit product</h1>
+      <h1>Edit merchandise</h1>
       <ProductForm initial={product} onSave={handleSave} submitLabel="Save changes" />
     </div>
   )

@@ -32,14 +32,14 @@ const AdminProduct = () => {
   return (
     <div className="container page">
       <div className="between">
-        <h1>Products</h1>
-        <button className="btn" onClick={() => navigate("/admin/product/create")}>Add product</button>
+        <h1>Merchandise</h1>
+        <button className="btn" onClick={() => navigate("/admin/product/create")}>Add merchandise</button>
       </div>
 
       {loading ? (
         <p className="muted">Loading...</p>
       ) : products.length === 0 ? (
-        <p>No products yet. Add your first product to start selling.</p>
+        <p>No merchandise yet.</p>
       ) : (
         <div className="table-wrap">
           <table>

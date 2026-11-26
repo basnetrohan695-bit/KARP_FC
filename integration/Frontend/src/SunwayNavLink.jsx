@@ -1,7 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom"
 import { useAuth } from "./context/AuthContext"
 import { useCart } from "./context/CartContext"
-import { STORE_NAME } from "./config"
 
 const SunwayNavLink = () => {
   const { user, logout } = useAuth()
@@ -17,8 +16,12 @@ const SunwayNavLink = () => {
     <header>
       <div className="header">
         <div className="container header-inner">
-          <Link to="/" className="brand">{STORE_NAME}</Link>
+          <Link to="/" className="brand">KARP<span>FC</span></Link>
           <nav className="nav">
+            <NavLink to="/squad">Squad</NavLink>
+            <NavLink to="/fixtures">Fixtures</NavLink>
+            <NavLink to="/results">Results</NavLink>
+            <NavLink to="/news">News</NavLink>
             <NavLink to="/product">Shop</NavLink>
             <NavLink to="/cart">Cart ({count})</NavLink>
             {user ? (
@@ -40,7 +43,10 @@ const SunwayNavLink = () => {
           <div className="container header-inner">
             <span className="muted">Admin</span>
             <nav className="nav">
-              <NavLink to="/admin/product">Products</NavLink>
+              <NavLink to="/admin/player">Players</NavLink>
+              <NavLink to="/admin/match">Matches</NavLink>
+              <NavLink to="/admin/news">News</NavLink>
+              <NavLink to="/admin/product">Merchandise</NavLink>
               <NavLink to="/admin/order">Orders</NavLink>
               <NavLink to="/admin/user">Users</NavLink>
             </nav>

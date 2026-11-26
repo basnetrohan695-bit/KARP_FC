@@ -47,16 +47,16 @@ const ReadAllProduct = () => {
 
   return (
     <div className="container page">
-      <h1>Shop</h1>
+      <h1>Club shop</h1>
 
       <div className="filters">
         <form onSubmit={handleSearch} className="row">
           <input
             type="search"
-            placeholder="Search products"
+            placeholder="Search merchandise"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            aria-label="Search products"
+            aria-label="Search merchandise"
           />
           <button className="btn">Search</button>
         </form>
@@ -76,7 +76,7 @@ const ReadAllProduct = () => {
       {loading ? (
         <p className="muted">Loading...</p>
       ) : data.result.length === 0 ? (
-        <p>No products match your search. <button className="link-button" onClick={() => setParams({})}>Clear filters</button></p>
+        <p>Nothing matches your search. <button className="link-button" onClick={() => setParams({})}>Clear filters</button></p>
       ) : (
         <>
           <p className="muted small">{data.total} {data.total === 1 ? "product" : "products"}</p>
