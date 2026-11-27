@@ -8,7 +8,7 @@ Football club website built on the Corner Store MERN project.
 
 ## Run it
 
-Make sure MongoDB is running on your Mac (`brew services start mongodb-community`), then:
+Make IT MongoDB is running on your Mac (`brew services start mongodb-community`), then:
 
 ```bash
 # 1. backend (terminal 1)
