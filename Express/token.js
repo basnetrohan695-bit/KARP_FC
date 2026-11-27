@@ -24,5 +24,5 @@ let expiryInfo = {
 }
 
 let token = jwt.sign(details, secretKey, expiryInfo)
-console.log(token)
+console.log(toke)
 
