@@ -1,0 +1,20 @@
+[Unit]
+Description=KARP FC Express API
+After=network.target mongod.service
+Wants=mongod.service
+
+[Service]
+Type=simple
+User=__APP_USER__
+WorkingDirectory=/var/www/karpfc/backend
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/karpfc/backend/.env
+ExecStart=/usr/bin/node /var/www/karpfc/backend/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=karpfc-api
+
+[Install]
+WantedBy=multi-user.target

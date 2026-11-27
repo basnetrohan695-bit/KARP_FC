@@ -3,6 +3,7 @@
 
 import express, { json } from "express";
 import cors from "cors";
+import mongoose from "mongoose";
 import { port, clientUrl } from "./src/constant.js";
 import connectToDb from "./src/connectToDb.js";
 import authRoute from "./src/routes/authRoute.js";
@@ -15,12 +16,26 @@ import Match from "./src/schema/matchSchema.js";
 import News from "./src/schema/newsSchema.js";
 
 let app = express()
+app.set("trust proxy", 1)
 
-app.use(cors({ origin: clientUrl })) //only the frontend is allowed to call the api from a browser
+const allowedOrigins = clientUrl.split(",").map((s) => s.trim()).filter(Boolean)
+app.use(cors({
+    origin: allowedOrigins.includes("*")
+        ? true
+        : (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin)),
+})) // only the frontend is allowed to call the api from a browser
 app.use(json()) //this step makes the backend capable of understanding json language
 
 app.get("/", (req, res) => {
     res.json({ success: true, message: "api is running" })
+})
+app.get("/health", (req, res) => {
+    const dbConnected = mongoose.connection.readyState === 1
+    res.status(dbConnected ? 200 : 503).json({
+        success: dbConnected,
+        status: dbConnected ? "ok" : "degraded",
+        db: dbConnected ? "connected" : "disconnected",
+    })
 })
 app.use("/auth", authRoute)
 app.use("/product", productRoute)

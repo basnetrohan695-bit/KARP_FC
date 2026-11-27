@@ -1,0 +1,13 @@
+{
+  "name": "karp-fc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KARP FC MERN application with localhost dev runner and AWS EC2 GitHub Actions pipeline",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "install:all": "npm --prefix Express ci && npm --prefix integration/Frontend ci",
+    "seed": "npm --prefix Express run seed",
+    "lint": "npm --prefix integration/Frontend run lint",
+    "build": "npm --prefix integration/Frontend run build"
+  }
+}
