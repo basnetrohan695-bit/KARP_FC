@@ -26,6 +26,16 @@ echo "==> Updating system packages and installing prerequisites..."
 dnf update -y
 dnf install -y nodejs22 nginx git tar rsync libicu perl-Digest-SHA openssl
 
+# Add a 2 GB swap file if none exists (prevents OOM during npm/Vite builds on 1 GB instances)
+if [[ -z "$(swapon --show --noheadings)" && ! -f /swapfile ]]; then
+  echo "==> Creating 2 GB swapfile..."
+  fallocate -l 2G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=2048
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile swap swap defaults 0 0' >> /etc/fstab
+fi
+
 # Ensure /usr/bin/node and /usr/bin/npm exist for systemd and CI runner
 if ! command -v node >/dev/null 2>&1 && command -v node-22 >/dev/null 2>&1; then
   alternatives --set node /usr/bin/node-22 2>/dev/null || ln -sf /usr/bin/node-22 /usr/bin/node

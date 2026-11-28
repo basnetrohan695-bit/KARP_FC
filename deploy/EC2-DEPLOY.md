@@ -9,7 +9,9 @@
   - `nginx` listens on port `80`, serves the React SPA from `/var/www/karpfc/frontend`, and proxies `/api/*` to `http://127.0.0.1:8000/*`.
 
 ## 1. Launch EC2 Instance
-- **AMI**: Amazon Linux 2023 (x86_64 or arm64)
+- **AMI**: Amazon Linux 2023 (64-bit x86 or arm64)
+- **Instance type**: `t3.micro` or `t3.small` (avoid `t2.micro`, whose older CPU lacks AVX required by MongoDB 8.0)
+- **Storage**: 16 GB+ gp3 root volume
 - **Security Group inbound rules**:
   - Port `80` (HTTP) from `0.0.0.0/0` (plus `443` if you later add HTTPS)
   - Port `22` (SSH) from your IP only (for initial one-time setup)

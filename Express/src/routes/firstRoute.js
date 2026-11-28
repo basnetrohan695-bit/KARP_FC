@@ -21,3 +21,4 @@ firstRoute
     })
 
 
+export default firstRoute
