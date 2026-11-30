@@ -2,12 +2,12 @@
   "name": "karp-fc",
   "version": "1.0.0",
   "private": true,
-  "description": "KARP FC MERN application with localhost dev runner and AWS EC2 GitHub Actions pipeline",
+  "description": "KARP FC — MERN football club website",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "install:all": "npm --prefix Express ci && npm --prefix integration/Frontend ci",
-    "seed": "npm --prefix Express run seed",
-    "lint": "npm --prefix integration/Frontend run lint",
-    "build": "npm --prefix integration/Frontend run build"
+    "dev": "node dev.mjs",
+    "install:all": "npm --prefix backend ci && npm --prefix frontend ci",
+    "seed": "npm --prefix backend run seed",
+    "lint": "npm --prefix frontend run lint",
+    "build": "npm --prefix frontend run build"
   }
 }

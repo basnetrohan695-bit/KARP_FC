@@ -11,24 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: integration/Frontend
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: integration/Frontend/package-lock.json
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
-      - run: VITE_API_URL=/api npm run build
+      - run: npm run build
 
   backend:
     name: Backend (start and seed against MongoDB)
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: Express
+        working-directory: backend
     services:
       mongo:
         image: mongo:7
@@ -45,7 +45,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: Express/package-lock.json
+          cache-dependency-path: backend/package-lock.json
       - run: npm ci
       - name: Seed the database
         run: npm run seed
